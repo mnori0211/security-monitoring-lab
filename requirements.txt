@@ -1,0 +1,20 @@
+# ログ記録とモニタリング
+python-json-logger==2.0.7
+colorlog==6.8.0
+
+# データ処理と分析
+pandas==2.1.4
+numpy==1.26.2
+
+# 設定管理
+pyyaml==6.0.1
+
+# 日時処理
+python-dateutil==2.8.2
+
+# テスト
+pytest==7.4.3
+pytest-cov==4.1.0
+
+# 通知（シミュレーション用）
+requests==2.31.0

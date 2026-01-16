@@ -1,0 +1,119 @@
+# セキュリティモニタリング設定ファイル
+
+# ログ設定
+logging:
+  level: INFO
+  format: json
+  output_dir: logs
+  rotation:
+    max_bytes: 10485760  # 10MB
+    backup_count: 5
+  
+  # ログファイル
+  files:
+    access: access.log
+    security: security.log
+    error: error.log
+    alert: alert.log
+
+# 異常検出設定
+detection:
+  # ブルートフォース攻撃検出
+  brute_force:
+    enabled: true
+    max_failed_attempts: 5
+    time_window_seconds: 300  # 5分
+    
+  # アクセス頻度監視
+  rate_limiting:
+    enabled: true
+    max_requests_per_minute: 100
+    max_requests_per_hour: 1000
+    
+  # 不正IPアドレス
+  ip_blacklist:
+    enabled: true
+    blacklist_file: data/blacklist_ips.txt
+    
+  # 攻撃パターン検出
+  attack_patterns:
+    enabled: true
+    sql_injection: true
+    xss: true
+    path_traversal: true
+    command_injection: true
+
+# アラート設定
+alerting:
+  enabled: true
+  
+  # アラートレベル
+  levels:
+    - LOW
+    - MEDIUM
+    - HIGH
+    - CRITICAL
+  
+  # 通知チャネル
+  channels:
+    console:
+      enabled: true
+      min_level: LOW
+      
+    email:
+      enabled: false  # シミュレーションモード
+      min_level: HIGH
+      recipients:
+        - security-team@example.com
+      
+    slack:
+      enabled: false  # シミュレーションモード
+      min_level: MEDIUM
+      webhook_url: https://hooks.slack.com/services/YOUR/WEBHOOK/URL
+      
+  # アラート抑制（同じアラートの重複を防ぐ）
+  suppression:
+    enabled: true
+    time_window_seconds: 300  # 5分間は同じアラートを抑制
+
+# モニタリング設定
+monitoring:
+  # 統計情報の収集間隔
+  stats_interval_seconds: 60
+  
+  # メトリクス
+  metrics:
+    - total_requests
+    - failed_logins
+    - blocked_ips
+    - detected_attacks
+    - alerts_triggered
+
+# セキュリティルール
+security_rules:
+  # 疑わしいユーザーエージェント
+  suspicious_user_agents:
+    - sqlmap
+    - nikto
+    - nmap
+    - masscan
+    - metasploit
+    
+  # 疑わしいパス
+  suspicious_paths:
+    - /admin
+    - /phpmyadmin
+    - /wp-admin
+    - /.env
+    - /.git
+    - /config
+    
+  # 疑わしいクエリパラメータ
+  suspicious_params:
+    - "' OR '1'='1"
+    - "<script>"
+    - "../"
+    - "cmd="
+    - "exec("
+
+# Made with Bob
